@@ -52,10 +52,6 @@ public class AutoReturnToBase extends LinearOpMode {
                 // Move forward
                 setAllMotorPower(0.5);
                 sleep(1000);
-                setAllMotorPower(0);
-
-                // Wait 10 seconds before returning
-                sleep(10000);
 
                 // Stop motors
                 setAllMotorPower(0);
