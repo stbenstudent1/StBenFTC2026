@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 // Move forward 1 second, shoot, wait 5 seconds, move backward 1 second
 // NOT TESTED
@@ -128,6 +127,7 @@ public class ShootAndReturn extends LinearOpMode {
 
         waitForStart();
 
+        // TEST TOMORROW
         while (opModeIsActive())
         {
             // Run auto until bot returns to base and wait.
@@ -149,7 +149,7 @@ public class ShootAndReturn extends LinearOpMode {
                 Launcher.setPower(0);
                 Intake.setPower(0);
 
-                // FINAL PHASE
+                // FINAL PHASE, test to find real movement time
                 driveDirection("left", 1, 1000);
                 driveDirection("forward", 1, 2000);
 

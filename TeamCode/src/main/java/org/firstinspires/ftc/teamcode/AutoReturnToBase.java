@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 // Move forward 1 second, wait 10 seconds, move backward 1 second
 // THIS AUTO MODE HAS BEEN TESTED AND DOES ITS INTENDED FUNCTION PERFECTLY
