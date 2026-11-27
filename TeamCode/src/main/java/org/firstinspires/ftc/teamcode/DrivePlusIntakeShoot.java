@@ -9,7 +9,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 // This is the intake class and functionaity combined with the driving function
 // THIS HAS SHOOTING
-
 @TeleOp(name="Full Bot", group="Linear OpMode")
 public class DrivePlusIntakeShoot extends LinearOpMode {
 
