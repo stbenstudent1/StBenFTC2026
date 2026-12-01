@@ -104,7 +104,7 @@ public class DrivePlusIntakeShootIntakePrecise extends LinearOpMode {
                 backRightPower  /= max;
             }
 
-            IntakePowerState = 0.6;
+            IntakePowerState = 0.40;
 
             /*
             frontLeftPower  = gamepad1.x ? 1.0 : 0.0;  // X gamepad
@@ -155,9 +155,9 @@ public class DrivePlusIntakeShootIntakePrecise extends LinearOpMode {
             }
 
             // If right bumper held, make intake power 0.2, if right trigger held, make intake power 0.8
-            if(!gamepad1.right_bumper)
+            if(gamepad1.right_bumper)
             {
-                IntakePowerState = 0.15;
+                IntakePowerState = 0.2;
             }
             if(!gamepad1.right_trigger_pressed)
             {
@@ -181,7 +181,8 @@ public class DrivePlusIntakeShootIntakePrecise extends LinearOpMode {
             }
 
 
-            // Intake target power
+            // Experimental
+            //Intake target power
             double targetIntakePower = 0;
 
             if (IntakeActive) {
