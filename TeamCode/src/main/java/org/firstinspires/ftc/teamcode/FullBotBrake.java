@@ -204,9 +204,9 @@ public class FullBotBrake extends LinearOpMode {
             {
                 IntakePowerState = 0.2;
             }
-            if(!gamepad1.right_trigger_pressed)
+            if(gamepad1.right_trigger_pressed)
             {
-                IntakePowerState = 0.8;
+                IntakePowerState = 1;
             }
 
             // REVERSE INTAKE IF RIGHT BUTTON IS PRESSED
