@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 // This is the intake class and functionaity combined with the driving function
@@ -18,7 +19,8 @@ public class FullBotBrake extends LinearOpMode {
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
-    private DcMotor Launcher = null;
+    private DcMotor Launcher_Left = null;
+    private DcMotor Launcher_Right = null;
     private DcMotor Intake;
 
     // Actual intake power that changes gradually
@@ -42,7 +44,6 @@ public class FullBotBrake extends LinearOpMode {
     private boolean CirclePressed = false;
     private boolean aPressed = false;
     private boolean locationLockActive = false;
-
     public void getReadyToShoot()
     {
         Intake.setPower(0.2);
@@ -59,9 +60,11 @@ public class FullBotBrake extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive"); // 1 on control hub
         Intake = hardwareMap.get(DcMotor.class, "intake_main"); // 0 on expansion
 
-        Launcher = hardwareMap.get(DcMotor.class, "launcher"); // 3 on expansion
+        Launcher_Left = hardwareMap.get(DcMotor.class, "launcher_left"); // 3 on expansion
+        Launcher_Right = hardwareMap.get(DcMotor.class, "launcher_right"); // 2 on control
 
-        Launcher.setDirection(DcMotor.Direction.FORWARD);
+        Launcher_Left.setDirection(DcMotor.Direction.FORWARD);
+        Launcher_Right.setDirection(DcMotor.Direction.REVERSE);
 
         frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
@@ -120,12 +123,11 @@ public class FullBotBrake extends LinearOpMode {
 
                 double max;
 
-                /* THIS PART WAS FROM OWEN'S DRIVE CODE, PLEASE TEST */
                 // POV Mode uses left joystick to go forward & strafe, and right joystick to rotate.
                 // The variable names are a little misleading sorry im lazy to fix it :P
-                double y = -gamepad1.right_stick_x; // y controls spin
+                double y = -gamepad1.left_stick_y; // y controls FW/BW
                 double x = gamepad1.left_stick_x; // x controls strafing
-                double rx = gamepad1.left_stick_y; // rx controls forwards/backwards
+                double rx = gamepad1.right_stick_x; // rx controls spin
 
                 // Mecanum wheel powers
                 double frontLeftPower = y + x + rx;
@@ -220,9 +222,11 @@ public class FullBotBrake extends LinearOpMode {
 
             if(LauncherActive)
             {
-                Launcher.setPower(1);
+                Launcher_Left.setPower(1);
+                Launcher_Right.setPower(1);
             } else {
-                Launcher.setPower(0);
+                Launcher_Left.setPower(0);
+                Launcher_Right.setPower(0);
             }
 
             // Experimental
