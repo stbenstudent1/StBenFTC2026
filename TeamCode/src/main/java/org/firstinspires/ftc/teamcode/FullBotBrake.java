@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 // THIS HAS SHOOTING
 // FULL FUNCTIONALITY OF THE ROBOT
 // This has precise intake controls
-@TeleOp(name="FB Precise Brake", group="Linear OpMode")
+@TeleOp(name="FB Precise Brake (COMPETITION READY)", group="Linear OpMode")
 public class FullBotBrake extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors and intake.

@@ -4,15 +4,14 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-// Move forward 1 second, shoot, wait 5 seconds, move backward 1 second
-// NOT TESTED
-@Autonomous(name = "Shoot and Return", group = "Linear OpMode")
+@Autonomous(name = "Shoot Return ACTIVE (COMPETITION READY)", group = "Linear OpMode")
 public class ShootAndReturn extends LinearOpMode {
     private DcMotor frontLeftDrive = null;
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
-    private DcMotor Launcher = null;
+    private DcMotor Launcher_Left = null;
+    private DcMotor Launcher_Right = null;
     private DcMotor Intake;
     private boolean auto_finished = false;
 
@@ -111,9 +110,12 @@ public class ShootAndReturn extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive"); // 1 on control hub
         Intake = hardwareMap.get(DcMotor.class, "intake_main"); // 0 on expansion
 
-        Launcher = hardwareMap.get(DcMotor.class, "launcher"); // 3 on expansion
+        Launcher_Left = hardwareMap.get(DcMotor.class, "launcher_left"); // 3 on expansion
+        Launcher_Right = hardwareMap.get(DcMotor.class, "launcher_right"); // 2 on control
 
-        Launcher.setDirection(DcMotor.Direction.FORWARD);
+        Launcher_Left.setDirection(DcMotor.Direction.FORWARD);
+        Launcher_Right.setDirection(DcMotor.Direction.REVERSE);
+
         Intake.setDirection(DcMotor.Direction.FORWARD);
 
         frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -127,7 +129,7 @@ public class ShootAndReturn extends LinearOpMode {
 
         waitForStart();
 
-        // TEST TOMORROW
+        // TEST pls
         while (opModeIsActive())
         {
             // Run auto until bot returns to base and wait.
@@ -136,25 +138,44 @@ public class ShootAndReturn extends LinearOpMode {
                 telemetry.update();
                 // PHASE 1
                 // Move forward
-                driveDirection("forward", 0.5, 1000);
+                driveDirection("backward", 0.5, 750);
 
                 // PHASE 2
                 // Rev up launcher
-                Launcher.setPower(1);
+                Launcher_Left.setPower(0.8);
+                Launcher_Right.setPower(0.8);
                 sleep(2000);
                 // Initiate Intake
-                Intake.setPower(1);
-                sleep(2000);
+                Intake.setPower(-0.2);
+                sleep(4000);
 
-                Launcher.setPower(0);
+                // Stop Intake & Launcher
+                Launcher_Left.setPower(0);
+                Launcher_Right.setPower(0);
                 Intake.setPower(0);
 
                 // FINAL PHASE, test to find real movement time
-                driveDirection("left", 1, 1000);
-                driveDirection("forward", 1, 2000);
+                driveDirection("right", 1, 1000);
+                driveDirection("backward", 1, 1000);
 
                 auto_finished = true;
+
+                frontLeftDrive.setTargetPosition(frontLeftDrive.getCurrentPosition());
+                backLeftDrive.setTargetPosition(backLeftDrive.getCurrentPosition());
+                frontRightDrive.setTargetPosition(frontRightDrive.getCurrentPosition());
+                backRightDrive.setTargetPosition(backRightDrive.getCurrentPosition());
+
+                frontLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                backLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                frontRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                backRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
             } else {
+                // Brake after auto
+                frontLeftDrive.setPower(0.5);
+                frontRightDrive.setPower(0.5);
+                backLeftDrive.setPower(0.5);
+                backRightDrive.setPower(0.5);
+
                 telemetry.addLine("Auto Finished");
                 telemetry.update();
             }
