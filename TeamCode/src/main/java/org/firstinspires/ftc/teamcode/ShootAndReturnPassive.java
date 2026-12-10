@@ -14,6 +14,7 @@ public class ShootAndReturnPassive extends LinearOpMode {
     private DcMotor Launcher_Right = null;
     private DcMotor Intake;
     private boolean auto_finished = false;
+    private boolean brakes_engaged = false;
 
     // blehbelhelbhelbh
     public void moveMecanum(double x, double y, double rotation, double speed) {
@@ -158,22 +159,24 @@ public class ShootAndReturnPassive extends LinearOpMode {
                 driveDirection("right", 1, 1000);
 
                 auto_finished = true;
-
-                frontLeftDrive.setTargetPosition(frontLeftDrive.getCurrentPosition());
-                backLeftDrive.setTargetPosition(backLeftDrive.getCurrentPosition());
-                frontRightDrive.setTargetPosition(frontRightDrive.getCurrentPosition());
-                backRightDrive.setTargetPosition(backRightDrive.getCurrentPosition());
-
-                frontLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                backLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                frontRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                backRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
             } else {
+                if(!brakes_engaged) {
+                    frontLeftDrive.setTargetPosition(frontLeftDrive.getCurrentPosition());
+                    backLeftDrive.setTargetPosition(backLeftDrive.getCurrentPosition());
+                    frontRightDrive.setTargetPosition(frontRightDrive.getCurrentPosition());
+                    backRightDrive.setTargetPosition(backRightDrive.getCurrentPosition());
+
+                    frontLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    backLeftDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    frontRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    backRightDrive.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                }
+
                 // Brake after auto
-                frontLeftDrive.setPower(0.5);
-                frontRightDrive.setPower(0.5);
-                backLeftDrive.setPower(0.5);
-                backRightDrive.setPower(0.5);
+                frontLeftDrive.setPower(1);
+                frontRightDrive.setPower(1);
+                backLeftDrive.setPower(1);
+                backRightDrive.setPower(1);
 
                 telemetry.addLine("Auto Finished");
                 telemetry.update();
